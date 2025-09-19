@@ -25,9 +25,15 @@ class AdminController extends Controller
 
     public function posts()
     {
-        $posts = Post::orderBy('created_at','desc')->get();
+        $posts = Post::orderBy('created_at','desc')->paginate(10);
         return view('admin.posts', compact('posts'));
     }
+    public function pendingPosts()
+{
+    $posts = Post::where('status', 'pending')->orderBy('created_at','desc')->paginate(10);
+    return view('admin.posts', compact('posts'));
+}
+
 
     public function approvePost($id)
     {

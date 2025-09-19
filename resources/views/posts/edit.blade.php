@@ -1,55 +1,54 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200">
+            Edit Post
+        </h2>
+    </x-slot>
 
-@section('title', 'Posts Edit')
+    @if (session('success'))
+        @push('scripts')
+            <script>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Done!',
+                    text: "{{ session('success') }}",
+                    timer: 3000,
+                    showConfirmButton: false
+                });
+            </script>
+        @endpush
+    @endif
 
-@section('content')
+    <form method="POST" action="{{ route('posts.update', $post->id) }}" class="max-w-2xl mx-auto mt-6 bg-white p-6 rounded shadow">
+        @csrf
+        @method('PUT')
 
-@if (session('success'))
-    @push('scripts')
-        <script>
-            Swal.fire({
-                icon: 'success',
-                title: 'Done!',
-                text: "{{ session('success') }}",
-                timer: 3000,
-                showConfirmButton: false
-            });
-        </script>
-    @endpush
-@endif
+        <div class="mb-4">
+            <label class="block font-medium text-sm text-gray-700" for="title">Title</label>
+            <input type="text" id="title" name="title" value="{{ $post->title }}"
+                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" placeholder="Title">
+        </div>
 
+        <div class="mb-4">
+            <label class="block font-medium text-sm text-gray-700" for="description">Description</label>
+            <textarea id="description" name="description" rows="4"
+                      class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" placeholder="Leave a description here">{{ $post->description }}</textarea>
+        </div>
 
+        <div class="mb-4">
+            <label class="block font-medium text-sm text-gray-700" for="post_creator">Post Creator</label>
+            <select id="post_creator" name="post_creator"
+                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                @foreach ($users as $user)
+                    <option value="{{ $user->id }}" @selected($user->id == $post->user_id)>{{ $user->name }}</option>
+                @endforeach
+            </select>
+        </div>
 
-<form method="POST" action="{{ route('posts.update',$post->id) }}">
-    @csrf
-    @method('PUT')
-    <div class="input-group mb-3">
-    <span class="input-group-text">@</span>
-    <div class="form-floating">
-    <input type="text" class="form-control" id="floatingInputGroup1" value="{{ $post->title }}" placeholder="Title" name="title">
-    </div>
-    </div>
-
-    <div class="form-floating">
-    <textarea class="form-control" placeholder="Leave a description here" id="floatingTextarea2" style="height: 100px" name="description">{{ $post->description }}</textarea>
-    <label for="floatingTextarea2">description</label>
-    </div>
-
-    <div class="input-group mt-3">
-    <label class="input-group-text" for="inputGroupSelect01">Post Creator</label>
-    <select class="form-select" id="inputGroupSelect01" name="post_creator">
-        @foreach ($users as $user)
-            <option
-            @selected($user->id == $post->user_id)
-            value="{{ $user->id }}">{{ $user->name }}</option>
-        @endforeach
-    </select>
-    </div>
-
-    <div class="col-12 mt-5">
-        <button class="btn btn-success" type="submit">Update Post</button>
-    </div>
-
-</form>
-
-@endsection
+        <div class="mt-6">
+            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">
+                Update Post
+            </button>
+        </div>
+    </form>
+</x-app-layout>

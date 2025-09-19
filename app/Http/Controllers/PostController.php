@@ -10,7 +10,7 @@ class PostController extends Controller
 {
     public function index (){
 
-        $postsFromDB = Post::paginate(6);
+        $postsFromDB = Post::where('status', 'approved')->latest()->paginate(6);
 
         return view('posts.index',['posts' =>$postsFromDB]);
 

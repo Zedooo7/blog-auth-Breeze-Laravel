@@ -47,7 +47,7 @@
             <div class="bg-white rounded-lg shadow-md p-6 text-center">
                 <h3 class="text-lg font-semibold mb-2">Pending Posts</h3>
                 <p class="text-3xl font-bold text-yellow-600">{{ $pending }}</p>
-                <a href="{{ route('admin.posts') }}" class="mt-4 inline-block bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">
+                <a href="{{ route('admin.posts.pending') }}" class="mt-4 inline-block bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">
                     Review Posts
                 </a>
             </div>

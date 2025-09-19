@@ -14,6 +14,10 @@ class Post extends Model
         'description',
         'user_id'
     ];
+    protected $attributes = [
+    'status' => 'pending',
+];
+
 
     public function user(){
         return $this->belongsTo(User::class);
